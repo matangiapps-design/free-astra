@@ -114,6 +114,16 @@ python3 freeastra.py --demo  # offline self-check
 Effort comes from `PRISM_EFFORT` (`low`/`medium`/`high`) or a `model` suffix like
 `prism-astra:high`.
 
+## Optional GPU compute
+
+Free-ASTRA's Prism model calls run remotely; local CUDA and Kaggle GPUs do not speed up that inference path. For separate GPU-capable batch workloads, see [GPU-COMPUTE.md](GPU-COMPUTE.md). The read-only environment check is:
+
+```bash
+bash scripts/compute-doctor.sh
+```
+
+This is an optional workflow and does not change model routing or install GPU software.
+
 ## Sessions expire
 
 Cookies last about 12 hours and the sandbox goes cold sooner. free-astra notices and
